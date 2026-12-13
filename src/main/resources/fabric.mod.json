@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "pfg",
+  "version": "2.0-alpha-1.20.4-fabric",
+  "name": "PFG",
+  "icon": "assets/pfg/icon.png",
+  "description": "PFG - Frame Generation + AMD FidelityFX Super Resolution 1.0 (FSR1) for Minecraft. Renders the world at a configurable internal resolution, upscales it to the display resolution with the EASU + RCAS passes of FSR1, and interpolates intermediate frames with motion vectors.",
+  "authors": ["Pitsail, Raffy311"],
+  "contact": {},
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["com.pfg.PFG"],
+    "modmenu": ["com.pfg.client.gui.PFGModMenu"]
+  },
+  "mixins": ["pfg.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.15.0",
+    "fabric-api": "*",
+    "minecraft": "1.20.4",
+    "java": ">=17"
+  },
+  "suggests": {"modmenu": "*"}
+}
