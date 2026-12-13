@@ -16,7 +16,7 @@ public abstract class LevelRendererMixin {
     @Inject(method={"shouldShowEntityOutlines"}, at={@At(value="HEAD")}, cancellable=true, require=0)
     private void pfg$suppressOutlinesDuringFsr(CallbackInfoReturnable<Boolean> cir) {
         if (FsrUpscaler.INSTANCE.fsrFrameActive()) {
-            cir.setReturnValue((Object)false);
+            cir.setReturnValue(false);
         }
     }
 

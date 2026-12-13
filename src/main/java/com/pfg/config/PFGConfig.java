@@ -177,15 +177,15 @@ public final class PFGConfig {
     }
 
     private static final class Data {
-        boolean enabled = enabled;
-        boolean frameGeneration = frameGeneration;
-        String frameGenMode = frameGenMode.name();
-        int frameGenMultiplier = frameGenMultiplier;
-        double renderScalePercent = scalePercent;
-        int overrideWidth = overrideWidth;
-        int overrideHeight = overrideHeight;
-        boolean lockAspectRatio = lockAspectRatio;
-        double rcasSharpening = rcasSharpening;
+        boolean enabled = PFGConfig.enabled;
+        boolean frameGeneration = PFGConfig.frameGeneration;
+        String frameGenMode = PFGConfig.frameGenMode.name();
+        int frameGenMultiplier = PFGConfig.frameGenMultiplier;
+        double renderScalePercent = PFGConfig.scalePercent;
+        int overrideWidth = PFGConfig.overrideWidth;
+        int overrideHeight = PFGConfig.overrideHeight;
+        boolean lockAspectRatio = PFGConfig.lockAspectRatio;
+        double rcasSharpening = PFGConfig.rcasSharpening;
 
         private Data() {
         }

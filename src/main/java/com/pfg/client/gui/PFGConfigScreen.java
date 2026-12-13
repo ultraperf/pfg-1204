@@ -72,12 +72,12 @@ extends Screen {
         this.addContentWidget(new Label(this.columnLeft, 248, this.columnWidth, (Component)Component.translatable((String)"pfg.config.sharpness_label")), 214);
         this.addContentWidget(new SharpnessSlider(this, this.columnLeft, 262, this.columnWidth, 18), 228);
         this.addContentWidget(new Label(this.columnLeft, 288, this.columnWidth, (Component)Component.translatable((String)"pfg.config.note")), 254);
-        this.addRenderableWidget((GuiEventListener)Button.builder((Component)CommonComponents.GUI_DONE, b -> this.onClose()).bounds(this.width / 2 - 100, this.height - 28, 200, 20).build());
+        this.addRenderableWidget(Button.builder((Component)CommonComponents.GUI_DONE, b -> this.onClose()).bounds(this.width / 2 - 100, this.height - 28, 200, 20).build());
         this.updateContentPositions();
     }
 
     private <T extends AbstractWidget> T addContentWidget(T widget, int y) {
-        this.addRenderableWidget((GuiEventListener)widget);
+        this.addRenderableWidget(widget);
         this.contentWidgets.add(widget);
         this.contentWidgetY.add(y);
         return widget;
