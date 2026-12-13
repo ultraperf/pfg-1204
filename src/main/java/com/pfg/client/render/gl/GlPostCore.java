@@ -133,36 +133,15 @@ public final class GlPostCore {
     }
 
     private static String readShaderSource(String name) {
-        String string;
-        block9: {
-            String path = "/assets/pfg/shaders/" + name + ".fsh";
-            InputStream in = GlPostCore.class.getResourceAsStream(path);
-            try {
-                if (in == null) {
-                    throw new IllegalStateException("PFG: shader missing: " + path);
-                }
-                string = new String(in.readAllBytes(), StandardCharsets.UTF_8);
-                if (in == null) break block9;
+        String path = "/assets/pfg/shaders/" + name + ".fsh";
+        try (InputStream in = GlPostCore.class.getResourceAsStream(path)) {
+            if (in == null) {
+                throw new IllegalStateException("PFG: shader missing: " + path);
             }
-            catch (Throwable throwable) {
-                try {
-                    if (in != null) {
-                        try {
-                            in.close();
-                        }
-                        catch (Throwable throwable2) {
-                            throwable.addSuppressed(throwable2);
-                        }
-                    }
-                    throw throwable;
-                }
-                catch (Exception e) {
-                    throw new IllegalStateException("PFG: cannot read shader " + path, e);
-                }
-            }
-            in.close();
+            return new String(in.readAllBytes(), StandardCharsets.UTF_8);
+        } catch (java.io.IOException e) {
+            throw new IllegalStateException("PFG: cannot read shader " + path, e);
         }
-        return string;
     }
 
     private static int compile(int type, String src, String label) {
