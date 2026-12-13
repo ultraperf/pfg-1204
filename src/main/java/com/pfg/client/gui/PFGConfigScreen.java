@@ -16,7 +16,7 @@ import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Checkbox;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.gui.components.CommonComponents;
+import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 
 public final class PFGConfigScreen
